@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Notebook Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Lined paper, red margin, yellow highlighter, coloured boxes. Single light theme by choice (it's paper). */
+  --paper:#fdfcf7; --desk:#e9e4d8; --ink:#1f2a44; --pencil:#5d6478; --rule:#c9dcef; --margin:#e35b5b;
+  --hi:#ffe970; --red:#d43d3d; --blue:#2f63b5; --green:#2e8b4a; --orange:#e07a1f;
+  --hand:"Patrick Hand","Comic Sans MS",cursive; --title:"Caveat","Comic Sans MS",cursive;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font-family:var(--hand);font-size:19px;line-height:30px}
+a{color:var(--blue)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;flex-wrap:wrap}
+.top b{font-family:var(--title);font-size:26px;font-weight:700;letter-spacing:.5px}
+.top select{font:16px var(--hand);padding:4px 6px;border-radius:6px;max-width:58vw}
+.prog{flex-basis:100%;height:6px;background:#ffffff33;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--hi);width:0}
+.book{max-width:860px;margin:18px auto 80px;padding:0 12px}
+.page{display:none;position:relative;background-color:var(--paper);
+  background-image:linear-gradient(90deg,transparent 54px,var(--margin) 54px,var(--margin) 56px,transparent 56px),
+  repeating-linear-gradient(to bottom,transparent 0,transparent 29px,var(--rule) 29px,var(--rule) 30px);
+  box-shadow:0 2px 0 #0000000d,0 10px 26px #00000022;border-radius:4px;padding:30px 22px 40px 74px;min-height:80vh}
+.page.on{display:block}
+.page::before{content:"";position:absolute;left:18px;top:40px;bottom:40px;width:14px;
+  background:radial-gradient(circle at 7px 7px,var(--desk) 5px,transparent 6px) 0 0/14px 60px repeat-y}
+@media (max-width:560px){.page{padding:24px 12px 34px 44px;background-image:linear-gradient(90deg,transparent 32px,var(--margin) 32px,var(--margin) 34px,transparent 34px),repeating-linear-gradient(to bottom,transparent 0,transparent 29px,var(--rule) 29px,var(--rule) 30px)}.page::before{left:8px;width:12px}}
+h1,h2,h3{font-family:var(--title);font-weight:700;margin:0;line-height:1.1}
+h1{font-size:46px;color:var(--red)}
+h2{font-size:40px;color:var(--ink);margin:4px 0 6px}
+h3{font-size:30px;color:var(--blue);margin-top:18px}
+.pno{font-family:var(--title);font-size:24px;color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tag{border:2px solid var(--ink);border-radius:14px 10px 16px 9px;padding:0 10px;font-size:16px;background:#fff}
+.tag.r{border-color:var(--red);color:var(--red)}
+mark{background:linear-gradient(transparent 35%,var(--hi) 35%,var(--hi) 88%,transparent 88%);color:inherit;padding:0 2px}
+p{margin:0 0 10px}
+ul,ol{margin:4px 0 12px;padding-left:24px}
+li{margin:0}
+.box{border:2.5px solid var(--ink);border-radius:18px 8px 20px 10px;padding:10px 14px;margin:14px 0;background:#fff9}
+.box.goal{border-color:var(--red);background:#fff0f0cc}
+.box.tip{border-color:var(--green);background:#eef9f0cc}
+.box.warn{border-color:var(--orange);background:#fff4e6cc}
+.box.blue{border-color:var(--blue);background:#eef4ffcc}
+.box.yellow{border-color:#c9a400;background:#fffbd9cc}
+.box h4{font-family:var(--title);font-size:26px;margin:0 0 2px}
+.box.goal h4{color:var(--red)} .box.tip h4{color:var(--green)} .box.warn h4{color:var(--orange)} .box.blue h4{color:var(--blue)}
+pre{font-family:var(--mono);font-size:13px;line-height:20px;background:#1f2a44;color:#f4f1e6;padding:12px 14px;border-radius:8px;overflow-x:auto;margin:10px 0}
+code{font-family:var(--mono);font-size:14px;background:#fff3a6;padding:0 4px;border-radius:3px}
+pre code{background:none;padding:0;font-size:13px}
+pre .c{color:#9fb4d8}
+.eq{font-family:var(--mono);font-size:18px;background:#fff;border:2px dashed var(--blue);border-radius:10px;padding:6px 12px;margin:10px 0;display:inline-block}
+.todo{list-style:none;padding-left:0}
+.todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.todo input{width:20px;height:20px;margin-top:5px;accent-color:var(--red);flex:none}
+.todo input:checked + span{text-decoration:line-through;text-decoration-color:var(--red);color:var(--pencil)}
+.q{margin:10px 0 14px}
+.q label{display:block;color:var(--ink)}
+.q label b{color:var(--red);font-family:var(--title);font-size:24px;margin-right:4px}
+textarea{width:100%;min-height:62px;font:19px/30px var(--hand);color:var(--blue);border:0;border-bottom:2px dashed var(--pencil);
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,var(--rule) 29px,var(--rule) 30px);resize:vertical;padding:0 4px}
+details.st{border:2px dashed var(--red);border-radius:12px;padding:6px 12px;margin:8px 0;background:#fff}
+details.st summary{cursor:pointer;color:var(--red)}
+details.st p{margin:6px 0 2px;color:var(--green)}
+figure{margin:12px 0}
+figure .sk{overflow-x:auto;background:#fffdf3;border:2px solid #d8d2c0;border-radius:6px;padding:4px}
+figure svg{display:block;width:100%;height:auto;min-width:500px;color:var(--ink)}
+figcaption{font-size:16px;color:var(--pencil)}
+.sk text{font-family:var(--hand);letter-spacing:.3px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nav button{font:20px var(--hand);background:#fff;border:2.5px solid var(--ink);border-radius:16px 8px 18px 9px;padding:4px 16px;cursor:pointer;color:var(--ink)}
+.nav button.next{background:var(--hi)}
+.done{border:3px double var(--green);padding:8px 12px;margin-top:14px;border-radius:10px;color:var(--green);background:#f3fbf4}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;min-width:520px;width:100%;font-size:17px;background:#fff}
+th,td{border:1.5px solid var(--ink);padding:3px 8px;text-align:left;vertical-align:top}
+th{background:#fffbd9;font-family:var(--title);font-size:22px}
+.small{font-size:16px;color:var(--pencil)}
+.ok{color:var(--green);font-weight:bold} .no{color:var(--red);font-weight:bold}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.8"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker>
+</defs></svg>
+
+<div class="top">
+  <b>Example Notebook Guide</b>
+  <label class="small" style="color:#fff">Page
+    <select id="jump" aria-label="Jump to page"></select>
+  </label>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</div>
+
+<div class="book">
+
+<!-- COVER -->
+<section class="page" id="pg0" data-title="Cover">
+  <div class="pno">cover</div>
+  <h1>Example Notebook Guide</h1>
+  <p>This is a demo guide built with <code>notebook_page.py</code>. It's what you get when you run <code>new</code> from this template, before you add your own pages with <code>add</code>.</p>
+  <div class="box goal"><h4>What this guide is</h4>
+    <ul>
+      <li>A small, self-contained demo of every block the page format supports: boxes, tables, equations, checklists and answer boxes.</li>
+      <li>Open <code>SKILL.md</code> next to this file for the exact page-format syntax.</li>
+    </ul>
+  </div>
+  <div class="box yellow"><h4>How to read this</h4>
+    <p>Everything you see here came from a short <mark>.md file</mark>, not from editing HTML by hand. That's the whole point of the skill: write a page, run a script, get a page like this one.</p>
+  </div>
+  <div class="nav"><span></span><button class="next" data-go="1">Start page 1 →</button></div>
+</section>
+
+<!-- PAGE 1 -->
+<section class="page" id="pg1" data-title="1 · Blocks">
+  <div class="pno">page 1</div>
+  <h2>What a Page Can Contain</h2>
+  <div class="meta"><span class="tag r">core blocks</span><span class="tag">tables, boxes, equations</span></div>
+
+  <p>A page is plain text with a few markers. <b>Bold</b>, <i>italic</i>, <mark>highlight</mark> and <code>code</code> all work inline.</p>
+
+  <div class="eq">speed = distance / time</div>
+  <p class="small">A line starting with <code>$$</code> becomes a boxed equation like this one.</p>
+
+  <div class="tbl"><table>
+    <tr><th>Block</th><th>Looks like</th></tr>
+    <tr><td>Table cell</td><td class="ok">ok: green</td></tr>
+    <tr><td>Table cell</td><td class="no">no: red</td></tr>
+  </table></div>
+
+  <div class="box tip"><h4>Coloured boxes</h4>
+    <p>Wrap a block in <code>::: tip ... :::</code> (or <code>goal</code>, <code>warn</code>, <code>blue</code>, <code>yellow</code>) to get a box like this one.</p>
+  </div>
+
+  <div class="nav"><button data-go="0">← cover</button><button class="next" data-go="2">page 2 →</button></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="pg2" data-title="2 · Interactive">
+  <div class="pno">page 2</div>
+  <h2>Checklists and Answer Boxes</h2>
+  <div class="meta"><span class="tag r">saved in the browser</span></div>
+
+  <p>Checklist items and answer boxes save what the reader types or ticks, right in their own browser, so the same guide can be reused by everyone who opens it.</p>
+
+  <ul class="todo">
+    <li><label><input type="checkbox" id="demo-t1"><span>Read SKILL.md</span></label></li>
+    <li><label><input type="checkbox" id="demo-t2"><span>Write your first page.md</span></label></li>
+    <li><label><input type="checkbox" id="demo-t3"><span>Run <code>notebook_page.py new</code></span></label></li>
+  </ul>
+
+  <div class="q"><label for="demo-q1"><b>Q1</b>What will you use this for?</label><textarea id="demo-q1" placeholder="write your answer here, it stays in this browser"></textarea></div>
+
+  <div class="done">✔ Done when: you've written and added your first real page.</div>
+
+  <div class="nav"><button data-go="1">← page 1</button><button data-go="0">back to cover</button></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var sel=document.getElementById('jump');
+  pages.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p.dataset.title;sel.appendChild(o);});
+  function show(i){
+    i=Math.max(0,Math.min(pages.length-1,i|0));
+    pages.forEach(function(p,k){p.classList.toggle('on',k===i);});
+    sel.value=i;
+    var h='p'+i; if(location.hash!=='#'+h){try{history.replaceState(null,'','#'+h);}catch(e){location.hash=h;}}
+    window.scrollTo(0,0);
+  }
+  function fromHash(){var m=/^#p(\d+)$/.exec(location.hash);return m?+m[1]:0;}
+  sel.addEventListener('change',function(){show(+sel.value);});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(+b.dataset.go);}});
+  window.addEventListener('hashchange',function(){show(fromHash());});
+  show(fromHash());
+
+  var store={}; try{store=JSON.parse(localStorage.getItem('example-notebook-guide')||'{}');}catch(e){}
+  function save(){try{localStorage.setItem('example-notebook-guide',JSON.stringify(store));}catch(e){}}
+  var boxes=[].slice.call(document.querySelectorAll('.todo input'));
+  function prog(){var n=boxes.filter(function(b){return b.checked;}).length;document.getElementById('progbar').style.width=(boxes.length?100*n/boxes.length:0)+'%';}
+  boxes.forEach(function(b){if(store[b.id])b.checked=true;b.addEventListener('change',function(){store[b.id]=b.checked;save();prog();});});
+  document.querySelectorAll('textarea').forEach(function(t){if(store[t.id])t.value=store[t.id];t.addEventListener('input',function(){store[t.id]=t.value;save();});});
+  prog();
+})();
+</script>
+</body>
+</html>

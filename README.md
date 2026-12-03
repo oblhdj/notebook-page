@@ -16,6 +16,11 @@ git clone https://github.com/<you>/notebook-page.git ~/.claude/skills/notebook-p
 
 Claude Code will then offer `/notebook-page` as a skill. You can also run the script directly without Claude Code — see below.
 
+## Requirements
+
+- Python 3.8 or later (no extra packages to install)
+- Works the same on Windows, macOS and Linux
+
 ## Usage
 
 ```

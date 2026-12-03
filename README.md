@@ -1,6 +1,6 @@
 # notebook-page
 
-A Claude Code skill (and standalone script) that turns a short, plain-text page into a page of a notebook-style HTML guide — lined paper, coloured boxes, tables, checklists and answer boxes that save to the reader's browser.
+A Claude Code skill (and standalone script) that turns a short Markdown page into a notebook-style HTML guide: lined paper, coloured boxes, tables, checklists and answer boxes saved in the reader's browser.
 
 The LLM only ever writes a small `.md` page file. `notebook_page.py` does all the HTML, so you never read or edit the big guide file by hand, and a page costs about as many tokens as its text.
 

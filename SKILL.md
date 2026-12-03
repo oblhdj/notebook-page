@@ -4,7 +4,7 @@ description: Add a page to (or create) one of our notebook-style HTML guides. Th
 ---
 
 # notebook-page
-
+Use it whenever the user wants a page added to an existing notebook-style HTML guide, or wants a brand-new guide started. Never use it to write the guide's HTML directly.
 Rule for the LLM: do NOT read or write the guide HTML. Write only a page file in the format below, save it as a `.md` file, then run the script. That keeps it cheap: a page costs as many tokens as its text.
 
 ## Run
